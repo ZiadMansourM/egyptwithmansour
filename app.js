@@ -85,6 +85,7 @@
   const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const NAME = /\b(Mr\.? )?(M[ao]n?s(?:ou|o|u)r(?: (?:H\.?|Mohamed|Hassanin))?)\b/gi;
   const byAuthor = Object.fromEntries((window.REVIEWS || []).map(r => [r.author, r]));
+  list.replaceChildren(); // drop the static copy written by scripts/prerender.mjs
 
   window.HIGHLIGHTS.forEach((h, i) => {
     const r = byAuthor[h.author];
